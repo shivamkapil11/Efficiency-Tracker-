@@ -53,6 +53,7 @@ export default function DatePickerPopover({ value, onChange, align = 'right', cl
     <div className={`relative ${className}`}>
       <motion.button
         type="button"
+        aria-label={`Choose date, ${formatDisplayDate(value, { month: 'long', day: 'numeric', year: 'numeric' })}`}
         onClick={() => setOpen((current) => !current)}
         {...motionPress}
         className="flex h-11 w-full items-center justify-between gap-3 rounded-xl border border-subtle/25 bg-abyss px-3 text-left font-mono text-xs tracking-widest text-white outline-none focus:border-accent"
@@ -106,6 +107,7 @@ export default function DatePickerPopover({ value, onChange, align = 'right', cl
                 <motion.button
                   type="button"
                   key={iso}
+                  aria-label={formatDisplayDate(iso, { month: 'long', day: 'numeric', year: 'numeric' })}
                   onClick={() => selectDate(date)}
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
